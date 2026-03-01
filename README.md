@@ -22,7 +22,7 @@ Eine erste Version eines lokalen Passwort-Managers in C++ mit Dear ImGui GUI.
   - „Apple-ähnlicher“ Stil mit Gruppen (`xxxx-xxxx-...`)
   - Einfache Stärkeanzeige (0-100)
 
-## Build
+## Build (Linux/macOS)
 
 Voraussetzungen:
 
@@ -30,6 +30,7 @@ Voraussetzungen:
 - C++20 Compiler
 - OpenSSL Development Pakete
 - OpenGL Treiber
+- Internetzugang (für `FetchContent`)
 
 Dann:
 
@@ -43,6 +44,22 @@ Starten:
 ```bash
 ./build/passwort_manager
 ```
+
+## Windows-EXE bauen
+
+Du kannst mit MinGW-W64 cross-kompilieren:
+
+```bash
+./scripts/build_windows_exe.sh
+```
+
+Danach liegt die Datei hier:
+
+```text
+build-windows/PasswortManager.exe
+```
+
+> Hinweis: Auch hier wird beim CMake-Configure Internetzugang benötigt, weil ImGui/GLFW/JSON per `FetchContent` von GitHub gezogen werden.
 
 ## Sicherheitshinweis
 
